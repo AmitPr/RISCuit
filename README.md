@@ -21,13 +21,13 @@ designed with a focus on low latency, high performance, and simplicity, in that 
   - `toolchain` - target specification and dockerized toolchain for building guest programs.
 - `test/` - running the `riscv-tests` suite.
   - `riscv-tests` - codegen to run each test in the `riscv-tests` suite as a separate test.
-  - `riscv-tests-codegen` - codegen for each `riscv-tests` test.
+  - `riscv-test-codegen` - codegen for each `riscv-tests` test.
 
 ## building and running
 
 ```bash
 cargo run --bin riscv-inst-codegen # generate the ISA
-cargo run --bin riscv-tests-codegen # generate the tests
+cargo run --bin riscv-test-codegen # generate the tests
 cargo test # run tests
 cargo run --bin riscuit # run the vm
 ```
