@@ -92,7 +92,7 @@ impl Bitspec {
 
             let src_mask = mask(scatter.width(), scatter.lsb);
 
-            msb -= scatter.width();
+            msb = msb.saturating_sub(scatter.width());
 
             segments.push(quote! { (#shift & #src_mask) });
         }

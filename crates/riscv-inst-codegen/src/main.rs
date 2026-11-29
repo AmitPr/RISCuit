@@ -239,13 +239,7 @@ fn generate_isa_enum(
     accessors: &HashMap<String, (Ident, TokenStream)>,
 ) -> (Option<TokenStream>, Option<TokenStream>, TokenStream) {
     let (table, table32, decode_fn) = generate_opcode_parser(&mut opcodes, isa);
-    opcodes.sort_by(|a, b| {
-        if a.discriminant.map_or(u8::MAX, |x| x) < b.discriminant.unwrap_or(u8::MAX) {
-            std::cmp::Ordering::Less
-        } else {
-            std::cmp::Ordering::Greater
-        }
-    });
+    opcodes.sort_by_key(|o| o.discriminant.unwrap_or(u8::MAX));
 
     let isa_ident = isa.ident();
 
